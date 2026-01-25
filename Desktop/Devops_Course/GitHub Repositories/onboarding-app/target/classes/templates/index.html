@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to your Onboarding Process</h1>
+        </header>
+        
+        <div class="weeks-container">
+            <div th:each="week : ${weeksProgress}" class="week-column">
+                <div class="week-header">
+                    <h2 th:text="'Week ' + ${week.weekNumber}">Week 1</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" th:style="'width: ' + ${week.completionPercentage} + '%'"></div>
+                    </div>
+                    <p class="progress-text" th:text="${week.completedVideos} + ' / ' + ${week.totalVideos} + ' completed (' + ${week.completionPercentage} + '%)'">
+                        0 / 15 completed (0%)
+                    </p>
+                </div>
+                
+                <div class="videos-list">
+                    <div th:each="video : ${week.videos}" class="video-item" th:classappend="${video.completed} ? 'completed' : ''">
+                        <div class="video-checkbox">
+                            <input type="checkbox" 
+                                   th:id="'video-' + ${video.id}"
+                                   th:data-video-id="${video.id}"
+                                   th:checked="${video.completed}"
+                                   onchange="toggleVideo(this)">
+                        </div>
+                        <div class="video-info">
+                            <label th:for="'video-' + ${video.id}" class="video-title" th:text="${video.videoNumber} + '. ' + ${video.title}">
+                                1. Video Title
+                            </label>
+                            <a th:href="${video.googleDriveUrl}" target="_blank" class="video-link">Watch Video</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

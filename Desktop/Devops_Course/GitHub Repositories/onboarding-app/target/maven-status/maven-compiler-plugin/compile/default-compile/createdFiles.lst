@@ -1,0 +1,9 @@
+com\example\onboarding\dto\WeekProgress.class
+com\example\onboarding\model\Video.class
+com\example\onboarding\OnboardingApplication.class
+com\example\onboarding\controller\HomeController.class
+com\example\onboarding\dto\VideoDTO.class
+com\example\onboarding\controller\VideoController.class
+com\example\onboarding\config\DataInitializer.class
+com\example\onboarding\repository\VideoRepository.class
+com\example\onboarding\service\VideoService.class
